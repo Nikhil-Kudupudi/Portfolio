@@ -4,3 +4,6 @@
 .claude/
 # Playwright MCP screenshots and logs
 .playwright-mcp/
+
+# Factory figure build preview
+tools/factory/out/
