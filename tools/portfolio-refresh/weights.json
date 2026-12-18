@@ -1,0 +1,49 @@
+{
+  "_about": "Scoring config for rank_repos.py. Edit weights here, not in the script. Role weights blend the owner's target (AI + backend systems) with HR job-board demand counts (D:/job-automation/jobs/jobs.json, 183 postings on 2026-12-18: data_engineer 39, fde 31, backend 23, ml 22, ai 19).",
+  "owner": "Nikhil-Kudupudi",
+  "top_n": 5,
+  "role_weights": {
+    "ai_engineer": 0.35,
+    "backend_engineer": 0.30,
+    "forward_deployed": 0.15,
+    "data_engineer": 0.20
+  },
+  "component_weights": {
+    "role_fit": 0.50,
+    "domain": 0.10,
+    "proof": 0.20,
+    "ownership": 0.10,
+    "freshness": 0.10
+  },
+  "role_saturation": 3.0,
+  "signals": [
+    { "name": "llm",            "re": "\\b(llm|openai|gemini|mistral|anthropic|claude|gpt)\\b",                   "roles": { "ai_engineer": 1.0, "forward_deployed": 0.6 } },
+    { "name": "rag",            "re": "\\b(rag|retrieval|embedding|faiss|vector (store|db|search)|pgvector)\\b",  "roles": { "ai_engineer": 1.0 } },
+    { "name": "agents",         "re": "\\b(agent|agents|langgraph|langchain|llamaindex|tool use)\\b",            "roles": { "ai_engineer": 1.0, "forward_deployed": 0.5 } },
+    { "name": "evals",          "re": "(golden set|hit@|recall@|mrr|ndcg|faithfulness|\\bevals?\\b|regression gate|repeatab)", "roles": { "ai_engineer": 1.0, "forward_deployed": 0.4 } },
+    { "name": "structured",     "re": "(structured output|json schema|prompt engineering|guardrail|grounded)",  "roles": { "ai_engineer": 0.6 } },
+    { "name": "ml",             "re": "\\b(pytorch|tensorflow|keras|yolo|scikit-learn|xgboost|mlflow|dvc)\\b",   "roles": { "ai_engineer": 0.5 } },
+    { "name": "web_framework",  "re": "\\b(fastapi|flask|django|express|spring boot|rest api|restx|swagger|openapi|endpoint)\\b", "roles": { "backend_engineer": 1.0, "forward_deployed": 0.4 } },
+    { "name": "backend_craft",  "re": "\\b(jwt|oauth|alembic|migration|pagination|idempoten|rate limit|retry|backoff|webhook|postgres|postgresql|redis)\\b", "roles": { "backend_engineer": 0.8, "forward_deployed": 0.3 } },
+    { "name": "serverless",     "re": "(cloudflare|workers runtime|lambda|serverless|cloud run|pages functions|render\\.com)", "roles": { "backend_engineer": 0.6, "forward_deployed": 0.4 } },
+    { "name": "platform",       "re": "\\b(docker|dockerfile|docker compose|github actions|ci/cd|kubernetes|terraform)\\b", "roles": { "backend_engineer": 0.4, "data_engineer": 0.2 } },
+    { "name": "pipelines",      "re": "\\b(kafka|spark|airflow|prefect|dbt|snowflake|medallion|duckdb|parquet|etl|elt|data lake|lakehouse|bronze|silver|gold)\\b", "roles": { "data_engineer": 1.0, "backend_engineer": 0.3 } },
+    { "name": "data_quality",   "re": "(data quality|reconcil|lineage|schema test|dbt test|not_null|data contract|idempotent)", "roles": { "data_engineer": 0.6, "backend_engineer": 0.2 } },
+    { "name": "customer",       "re": "(integration|customer|stakeholder|deployment|end-to-end|one click)",       "roles": { "forward_deployed": 0.5 } }
+  ],
+  "domain_re": "(fintech|payment|bank|financ|insur|sec edgar|xbrl|fraud|trading|stock|market data|10-k)",
+  "domain_note": "fintech/payments is the most frequent domain among backend postings (9 and 6 of 23) and fintech is also common for FDE and data roles.",
+  "branch_override": {
+    "SEC_EDGAR": "dev"
+  },
+  "exclude": [
+    "Portfolio",
+    "Nikhil-Kudupudi"
+  ],
+  "exclude_reasons": {
+    "Portfolio": "this site",
+    "Nikhil-Kudupudi": "GitHub profile README repo"
+  },
+  "pin": [],
+  "unlinkable_note": "Private repos (e.g. the Hearth FastAPI marketplace backend, a private fork with a collaborator) cannot be linked or verified from the portfolio, so they are never ranked. Mention them in interviews and on the resume, not on the site."
+}
