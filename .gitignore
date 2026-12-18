@@ -7,3 +7,6 @@
 
 # Factory figure build preview
 tools/factory/out/
+
+# Weekly portfolio refresh scratch output
+tools/portfolio-refresh/out/
