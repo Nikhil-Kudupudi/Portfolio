@@ -1227,6 +1227,7 @@
           <h3>Fraud Detection System</h3>
           <p class="project-value"><strong>Why it matters</strong>Bronze is idempotent via left-anti join on <code>created_at</code>; dbt tests gate the gold layer so a failing silver test stops the run before gold builds; the classifier is scored on PR-AUC because 99.87% of rows are legitimate.</p>
           <p class="project-summary">Daily medallion pipeline on Databricks (Unity Catalog). A GitHub Actions cron delivers Parquet to S3 via AWS OIDC; an Airflow DAG triggers one Databricks serverless run — bronze in PySpark (Delta), silver in dbt (Iceberg), gold in dbt (Delta). Pipeline logging in progress.</p>
+          <p class="project-value"><strong>Decisions</strong> Airflow triggers one Databricks job; Databricks orchestrates bronze→silver→gold on shared compute. Delta for bronze and gold; Iceberg for silver as an open-format experiment. dbt over raw SQL for tests and lineage.</p>
           <div class="arch-flow"><span>GitHub Actions cron</span><span class="arrow">→</span><span>S3 (AWS OIDC)</span><span class="arrow">→</span><span>Airflow DAG</span><span class="arrow">→</span><span>Databricks serverless</span><span class="arrow">→</span><span>Bronze · PySpark</span><span class="arrow">→</span><span>Silver + Gold · dbt</span></div>
           <div class="project-shots">
             <a href="assets/fraud-detection/airflow_allruns.png" target="_blank" rel="noopener"><img src="assets/fraud-detection/airflow_allruns.png" loading="lazy" decoding="async" alt="Airflow DAG all runs — etl_dag history"></a>
